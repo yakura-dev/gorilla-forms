@@ -1,0 +1,58 @@
+parameters:
+	level: 9
+	paths:
+		- includes/
+		- yakura-gorilla-forms.php
+	excludePaths:
+		- tests/
+		- vendor/
+		- includes/cli.php
+	bootstrapFiles:
+		- phpstan-bootstrap.php
+	treatPhpDocTypesAsCertain: false
+	reportUnmatchedIgnoredErrors: false
+	ignoreErrors:
+		# WordPress data is array<string, mixed> — mixed values flowing through as keys,
+		# operands, return types, and arguments is inherent to the WP data model.
+		- identifier: offsetAccess.invalidOffset
+		- identifier: offsetAccess.nonOffsetAccessible
+		- identifier: binaryOp.invalid
+		- identifier: cast.int
+		- identifier: cast.string
+		- identifier: cast.double
+		- identifier: foreach.nonIterable
+		- identifier: encapsedStringPart.nonString
+		- identifier: assign.propertyType
+		- identifier: parameter.phpDocType
+		- identifier: notIdentical.alwaysTrue
+		-
+			identifier: return.type
+			message: '#mixed#'
+		-
+			identifier: argument.type
+			message: '#mixed#'
+		-
+			identifier: argument.type
+			message: '#string\|false given#'
+		-
+			identifier: argument.type
+			message: '#string\|null given#'
+		-
+			identifier: argument.type
+			message: '#int<0, 280>#'
+		# Integration and SMTP class properties/methods are public API consumed
+		# by the registry, child classes, and third-party add-ons.
+		-
+			identifier: public.property.unused
+			path: includes/integrations/*
+		-
+			identifier: public.property.unused
+			path: includes/smtp/*
+		-
+			identifier: public.method.unused
+			path: includes/integrations/*
+		-
+			identifier: public.method.unused
+			path: includes/smtp/*
+		# shortcode_atts receives array|string from shortcode handler
+		- '#Parameter \#2 .+ of function shortcode_atts expects array, array.+ given\.#'

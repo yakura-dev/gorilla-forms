@@ -1,0 +1,89 @@
+name: Nightly
+on:
+  schedule:
+    - cron: '0 3 * * *'  # 3am UTC daily
+  workflow_dispatch:
+
+jobs:
+  mutation-testing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', coverage: pcov }
+      - run: npm ci && composer install --no-interaction
+
+      - name: PHP mutation testing (Infection)
+        run: vendor/bin/infection --min-msi=60 --min-covered-msi=70 --threads=4
+
+      - name: JS mutation testing (Stryker)
+        run: npx stryker run
+
+      - name: Upload mutation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-reports
+          path: |
+            build/infection.log
+            build/stryker-report.html
+
+  php-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.2', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - run: composer install --no-interaction
+      - name: PHPUnit
+        run: vendor/bin/phpunit --testsuite unit --no-coverage
+
+  security-full:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', coverage: none }
+      - run: npm ci && composer install --no-interaction
+      - name: Start wp-env
+        run: npx wp-env start
+
+      # Full security tests WITH rate limits
+      - name: API security tests (full)
+        run: bash tests/security/api-security-tests.sh
+      - name: Python security scanner (full)
+        run: python3 tests/security/security_scanner.py
+
+      - name: Stop wp-env
+        if: always()
+        run: npx wp-env stop
+
+  e2e-browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: 'npm' }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', coverage: none }
+      - run: npm ci && composer install --no-interaction
+      - name: Start wp-env
+        run: npx wp-env start
+      - name: Install Playwright
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Playwright (${{ matrix.browser }})
+        run: npx playwright test --project=${{ matrix.browser }}
+      - name: Stop wp-env
+        if: always()
+        run: npx wp-env stop

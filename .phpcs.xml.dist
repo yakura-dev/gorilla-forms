@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<ruleset name="GorillaForms">
+	<description>WordPress Coding Standards (4-space indent, modern PHP style).</description>
+
+	<file>./includes</file>
+	<file>./yakura-gorilla-forms.php</file>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress-Extra"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="yakura-gorilla-forms"/>
+			</property>
+		</properties>
+	</rule>
+
+	<config name="minimum_wp_version" value="6.2"/>
+
+	<!-- Allow short array syntax [] -->
+	<rule ref="Generic.Arrays.DisallowShortArraySyntax">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Universal.Arrays.DisallowShortArraySyntax">
+		<severity>0</severity>
+	</rule>
+	<rule ref="NormalizedArrays.Arrays.ArrayBraceSpacing">
+		<severity>0</severity>
+	</rule>
+	<rule ref="WordPress.Arrays.ArrayDeclarationSpacing">
+		<severity>0</severity>
+	</rule>
+
+	<!-- 4-space indentation (not tabs) -->
+	<rule ref="Generic.WhiteSpace.DisallowSpaceIndent">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Generic.WhiteSpace.DisallowTabIndent"/>
+	<rule ref="Generic.WhiteSpace.ScopeIndent">
+		<properties>
+			<property name="indent" value="4"/>
+			<property name="tabIndent" value="false"/>
+		</properties>
+	</rule>
+
+	<!-- Brace style -->
+	<rule ref="Generic.Functions.OpeningFunctionBraceKernighanRitchie">
+		<severity>0</severity>
+	</rule>
+	<rule ref="WordPress.WhiteSpace.ControlStructureSpacing">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Squiz.Functions.MultiLineFunctionDeclaration">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Compact parenthesis spacing -->
+	<rule ref="PEAR.Functions.FunctionCallSignature.SpaceAfterOpenBracket">
+		<severity>0</severity>
+	</rule>
+	<rule ref="PEAR.Functions.FunctionCallSignature.SpaceBeforeCloseBracket">
+		<severity>0</severity>
+	</rule>
+	<rule ref="PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket">
+		<severity>0</severity>
+	</rule>
+	<rule ref="PEAR.Functions.FunctionCallSignature.MultipleArguments">
+		<severity>0</severity>
+	</rule>
+	<rule ref="PEAR.Functions.FunctionCallSignature.CloseBracketLine">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Squiz.Functions.FunctionDeclarationArgumentSpacing.SpacingAfterOpen">
+		<severity>0</severity>
+	</rule>
+	<rule ref="Squiz.Functions.FunctionDeclarationArgumentSpacing.SpacingBeforeClose">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Operator / casting spacing -->
+	<rule ref="WordPress.WhiteSpace.OperatorSpacing">
+		<severity>0</severity>
+	</rule>
+	<rule ref="WordPress.WhiteSpace.CastStructureSpacing">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Non-Yoda conditions -->
+	<rule ref="WordPress.PHP.YodaConditions">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Compact array key spacing -->
+	<rule ref="WordPress.Arrays.ArrayKeySpacingRestrictions">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Compact parentheses -->
+	<rule ref="Generic.WhiteSpace.ArbitraryParenthesesSpacing">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Short ternary -->
+	<rule ref="Universal.Operators.DisallowShortTernary">
+		<severity>0</severity>
+	</rule>
+
+	<!-- camelCase variables -->
+	<rule ref="WordPress.NamingConventions.ValidVariableName">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Allow double quotes -->
+	<rule ref="Squiz.Strings.DoubleQuoteUsage.NotRequired">
+		<severity>0</severity>
+	</rule>
+
+	<!-- Filename rules -->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>includes/*</exclude-pattern>
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+		<exclude-pattern>includes/*</exclude-pattern>
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+
+	<exclude-pattern>vendor/*</exclude-pattern>
+	<exclude-pattern>node_modules/*</exclude-pattern>
+	<exclude-pattern>build/*</exclude-pattern>
+	<exclude-pattern>tests/*</exclude-pattern>
+	<exclude-pattern>dist/*</exclude-pattern>
+</ruleset>

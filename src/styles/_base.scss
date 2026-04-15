@@ -1,0 +1,136 @@
+@use 'variables' as *;
+
+.ygf {
+  font-family: $ygf-font;
+  font-size: $ygf-fs-base;
+  line-height: 1.5;
+  color: $ygf-text;
+  -webkit-font-smoothing: antialiased;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  input[type='text'],
+  input[type='number'],
+  input[type='search'],
+  select,
+  textarea {
+    font-family: $ygf-font;
+    font-size: $ygf-fs-base;
+    line-height: 1.5;
+    color: $ygf-text;
+    margin: 0;
+    box-shadow: none;
+    max-width: none;
+    height: auto;
+    min-height: auto;
+  }
+
+  button {
+    font-family: $ygf-font;
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    cursor: pointer;
+    color: inherit;
+    line-height: inherit;
+    font-size: inherit;
+    text-align: inherit;
+    display: inline-flex;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+  table {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+  th,
+  td {
+    padding: 0;
+    text-align: left;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  li {
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    color: $ygf-primary;
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: $ygf-primary;
+    cursor: pointer;
+  }
+}
+
+// ── WP admin overrides for Yakura Gorilla Forms pages ──
+
+body.yakura-gorilla-forms-admin #wpfooter {
+  display: none !important;
+}
+
+body.yakura-gorilla-forms-admin #wpcontent {
+  background: #f9fbfd !important;
+  padding-left: 0 !important;
+}
+
+body.yakura-gorilla-forms-admin #wpbody {
+  background: #f9fbfd !important;
+  padding: 0 !important;
+}
+
+body.yakura-gorilla-forms-admin #wpbody-content {
+  background: #f9fbfd !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+}
+
+body.yakura-gorilla-forms-admin .wrap {
+  background: #f9fbfd !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+// Kill all bottom gaps on Yakura Gorilla Forms pages
+body.yakura-gorilla-forms-admin {
+  overflow-x: hidden !important;
+}
+
+body.yakura-gorilla-forms-admin #wpbody-content {
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+}
+
+// Editor: lock vertical scroll and use white bg
+body.yakura-gorilla-forms-admin:has(.gf-editor) {
+  overflow: hidden !important;
+}
+
+body.yakura-gorilla-forms-admin:has(.gf-editor) #wpcontent,
+body.yakura-gorilla-forms-admin:has(.gf-editor) #wpbody,
+body.yakura-gorilla-forms-admin:has(.gf-editor) #wpbody-content,
+body.yakura-gorilla-forms-admin:has(.gf-editor) .wrap {
+  background: #fff !important;
+}

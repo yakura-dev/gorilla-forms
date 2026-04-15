@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": [
+    ".github/workflows/*.yml",
+    "src/main.ts",
+    "src/frontend/main.ts",
+    "e2e/**/*.ts",
+    "stryker.config.mjs"
+  ],
+  "project": [
+    "src/**/*.{ts,svelte,scss}",
+    "e2e/**/*.ts",
+    "*.{ts,mjs}"
+  ],
+  "ignore": [
+    "src/frontend/embed/FullPageEmbed.svelte",
+    "src/frontend/embed/PopupEmbed.svelte",
+    "src/frontend/embed/SliderEmbed.svelte",
+    "src/lib/editor/FormSettingsPanel.svelte",
+    "src/lib/editor/LivePreview.svelte",
+    "src/lib/editor/PreviewControls.svelte",
+    "src/styles/_mixins.scss"
+  ],
+  "ignoreBinaries": [
+    "wp-env",
+    "stryker",
+    "vendor/bin/phpunit"
+  ],
+  "ignoreDependencies": [
+    "msw"
+  ]
+}

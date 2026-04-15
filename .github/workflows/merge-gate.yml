@@ -1,0 +1,61 @@
+name: Merge Gate
+on:
+  pull_request:
+    types: [labeled, synchronize]
+  merge_group:
+
+jobs:
+  full-test:
+    runs-on: ubuntu-latest
+    if: contains(github.event.pull_request.labels.*.name, 'ready-to-merge') || github.event_name == 'merge_group'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: pcov
+      - run: npm ci
+      - run: composer install --no-interaction
+
+      # Unit tests (fast, run first)
+      - name: Vitest
+        run: npm test
+      - name: PHPUnit unit
+        run: vendor/bin/phpunit --testsuite unit --no-coverage
+
+      # Start wp-env for integration + E2E
+      - name: Start wp-env
+        run: npx wp-env start
+
+      # Integration tests
+      - name: PHPUnit integration
+        run: PLUGIN_TESTSUITE=integration vendor/bin/phpunit --testsuite integration
+
+      # E2E
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Playwright E2E
+        run: npx playwright test
+
+      # Security tests (skip rate limits for speed)
+      - name: API security tests
+        run: SKIP_RATE=1 bash tests/security/api-security-tests.sh
+
+      # Coverage on changed files
+      - name: PHPUnit with coverage
+        run: vendor/bin/phpunit --testsuite unit --coverage-clover build/coverage.xml
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: build/coverage.xml
+
+      # Cleanup
+      - name: Stop wp-env
+        if: always()
+        run: npx wp-env stop

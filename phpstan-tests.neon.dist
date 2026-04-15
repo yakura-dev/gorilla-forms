@@ -1,0 +1,78 @@
+includes:
+	- phpstan-tests-baseline.neon
+
+parameters:
+	level: 9
+	paths:
+		- tests/php/unit/
+	bootstrapFiles:
+		- phpstan-bootstrap.php
+	stubFiles:
+		- tests/php/stubs/phpstan-test-stubs.php
+	scanDirectories:
+		- includes/integrations
+	scanFiles:
+		- includes/admin.php
+		- includes/analytics.php
+		- includes/assets.php
+		- includes/calculation.php
+		- includes/cli.php
+		- includes/conditional-logic-evaluator.php
+		- includes/coupons.php
+		- includes/custom-fields-api.php
+		- includes/database.php
+		- includes/drafts.php
+		- includes/entries.php
+		- includes/export.php
+		- includes/fields.php
+		- includes/forms.php
+		- includes/frontend-editing.php
+		- includes/frontend-views.php
+		- includes/inventory.php
+		- includes/merge-tags.php
+		- includes/migration.php
+		- includes/notifications.php
+		- includes/pdf.php
+		- includes/refunds.php
+		- includes/rest-api.php
+		- includes/schema.php
+		- includes/settings.php
+		- includes/shortcode.php
+		- includes/spam.php
+		- includes/submission.php
+		- includes/tax.php
+		- includes/templates.php
+		- includes/translations.php
+		- includes/user-registration.php
+		- includes/validation.php
+		- includes/workflows.php
+		- includes/wp-fields.php
+	treatPhpDocTypesAsCertain: false
+	ignoreErrors:
+		-
+			message: '#Method .+Test::.+\(\) has no return type specified#'
+			path: tests/php/unit/
+		-
+			message: '#Cannot access offset .+ on mixed#'
+			path: tests/php/unit/
+		-
+			message: '#Parameter .+ expects .+, mixed given#'
+			path: tests/php/unit/
+		-
+			message: '#Part .+ of encapsed string cannot be cast to string#'
+			path: tests/php/unit/
+		-
+			message: '#Result of .+ is always (true|false)#'
+			path: tests/php/unit/
+		-
+			message: '#Strict comparison using .+ will always evaluate to (true|false)#'
+			path: tests/php/unit/
+		-
+			message: '#no value type specified in iterable type array#'
+			path: tests/php/unit/
+		-
+			message: '#Offset .+ on .+ on left side of \?\? does not exist#'
+			path: tests/php/unit/
+		-
+			message: '#Comparison operation .+ is always (true|false)#'
+			path: tests/php/unit/

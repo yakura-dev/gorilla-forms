@@ -1,0 +1,302 @@
+// Frontend form styles — scoped under .gf-form
+// Theme-native: standard form elements (input, select, textarea, button, label)
+// inherit their appearance from the active WordPress theme.
+// Only custom widgets (toggle, upload zone, progress bar) get plugin-specific styles.
+
+.gf-form {
+  --gf-error-color: #dc2626;
+
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  max-width: 100%;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  // ── Field wrapper ──
+  .gf-field {
+    margin-bottom: 1.25em;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+    &.is-hidden {
+      display: none;
+    }
+  }
+
+  // ── Labels ──
+  .gf-label {
+    display: block;
+    margin-bottom: 0.375em;
+  }
+
+  .gf-required {
+    color: var(--gf-error-color);
+    margin-left: 2px;
+  }
+
+  .gf-description {
+    font-size: 0.85em;
+    opacity: 0.65;
+    margin-top: 0.25em;
+  }
+
+  // ── Inputs — layout only, theme handles appearance ──
+  .gf-input,
+  .gf-textarea,
+  .gf-select {
+    width: 100%;
+    font-size: inherit;
+    font-family: inherit;
+
+    &.is-error {
+      border-color: var(--gf-error-color);
+    }
+  }
+
+  .gf-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  // ── Checkboxes / Radios ──
+  .gf-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .gf-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    cursor: pointer;
+  }
+
+  // ── Toggle (custom widget) ──
+  .gf-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gf-toggle-track {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    background: rgba(128, 128, 128, 0.3);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    border: none;
+    padding: 0;
+
+    &.is-on {
+      background: #22c55e;
+    }
+  }
+
+  .gf-toggle-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+    pointer-events: none;
+
+    .is-on & {
+      transform: translateX(20px);
+    }
+  }
+
+  // ── Multi-part fields (name, address) ──
+  .gf-multi-row {
+    display: grid;
+    gap: 12px;
+
+    &--2 {
+      grid-template-columns: 1fr 1fr;
+    }
+    &--3 {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
+  .gf-sub-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .gf-sub-label {
+    font-size: 0.85em;
+    opacity: 0.65;
+  }
+
+  // ── File upload (custom widget) ──
+  .gf-upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px;
+    border: 2px dashed rgba(128, 128, 128, 0.4);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875em;
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: rgba(128, 128, 128, 0.7);
+    }
+
+    input[type='file'] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+  }
+
+  // ── Validation errors ──
+  .gf-error {
+    font-size: 0.8125em;
+    color: var(--gf-error-color);
+    margin-top: 0.25em;
+  }
+
+  .gf-validation-summary {
+    border: 1px solid var(--gf-error-color);
+    border-radius: 4px;
+    padding: 0.75em 1em;
+    margin-bottom: 1.25em;
+
+    &__title {
+      font-weight: 600;
+      color: var(--gf-error-color);
+      margin-bottom: 0.5em;
+    }
+
+    &__list {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 0;
+
+      li {
+        font-size: 0.875em;
+        color: var(--gf-error-color);
+        margin-bottom: 0.25em;
+
+        a {
+          color: var(--gf-error-color);
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  // ── Section ──
+  .gf-section {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.5em;
+    margin-bottom: 1.25em;
+
+    &__title {
+      font-size: 1.125em;
+      font-weight: 600;
+    }
+    &__desc {
+      font-size: 0.875em;
+      opacity: 0.65;
+      margin-top: 0.25em;
+    }
+  }
+
+  // ── Submit — no cosmetic styles, theme handles button appearance ──
+  .gf-submit-wrap {
+    margin-top: 1.5em;
+  }
+
+  .gf-submit-btn {
+    cursor: pointer;
+    font-size: inherit;
+    font-family: inherit;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  // ── Success message ──
+  .gf-confirmation {
+    padding: 1.25em;
+    font-size: 0.9375em;
+    line-height: 1.6;
+  }
+
+  // ── Progress bar (multi-step, custom widget) ──
+  .gf-progress {
+    margin-bottom: 1.5em;
+  }
+
+  .gf-progress__bar {
+    height: 4px;
+    background: rgba(128, 128, 128, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .gf-progress__fill {
+    height: 100%;
+    background: currentColor;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  .gf-progress__text {
+    font-size: 0.8em;
+    opacity: 0.5;
+    margin-top: 0.375em;
+  }
+
+  // ── Step navigation — no cosmetic styles, theme handles buttons ──
+  .gf-step-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.25em;
+  }
+
+  .gf-step-nav__prev,
+  .gf-step-nav__next {
+    font-size: inherit;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  // ── Hidden utility ──
+  .is-hidden {
+    display: none !important;
+  }
+
+  // ── Honeypot ──
+  .gf-hp {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    height: 0;
+    width: 0;
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "pattern": "{src/lib/**/*.ts,includes/**/*.php}",
+  "ignore": ["src/lib/__tests__/**", "tests/**", "vendor/**", "dist/**", "node_modules/**"],
+  "minLines": 3,
+  "minTokens": 50,
+  "reporters": ["console"],
+  "blame": false
+}

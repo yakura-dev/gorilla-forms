@@ -1,0 +1,75 @@
+// ═══════════════════════════════════════════════════
+//  Design Tokens — change these to rebrand the UI
+// ═══════════════════════════════════════════════════
+
+// Brand (GF-inspired navy/coral palette)
+$ygf-primary: #242748;
+$ygf-primary-hover: #1a1d38;
+$ygf-primary-light: #eef0f7;
+$ygf-primary-ring: rgba(36, 39, 72, 0.2);
+$ygf-accent: #f15a29;
+$ygf-accent-hover: #d94e20;
+
+// Semantic
+$ygf-success: #059669;
+$ygf-success-light: #ecfdf5;
+$ygf-error: #dc2626;
+$ygf-error-light: #fef2f2;
+$ygf-warning: #d97706;
+$ygf-warning-light: #fffbeb;
+
+// Neutral
+$ygf-text: #1e1e1e;
+$ygf-text-secondary: #50575e;
+$ygf-text-muted: #8c8f94;
+$ygf-bg: #ffffff;
+$ygf-bg-subtle: #f6f7f7;
+$ygf-bg-muted: #f0f0f1;
+$ygf-border: #c3c4c7;
+$ygf-border-strong: #8c8f94;
+$ygf-white: #ffffff;
+
+// Radius
+$ygf-radius: 4px;
+$ygf-radius-sm: 3px;
+$ygf-radius-lg: 8px;
+$ygf-radius-pill: 10px;
+$ygf-radius-xs: 2px;
+
+// Shadows
+$ygf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$ygf-shadow:
+  0 1px 3px rgba(0, 0, 0, 0.1),
+  0 1px 2px -1px rgba(0, 0, 0, 0.1);
+$ygf-shadow-lg:
+  0 10px 15px -3px rgba(0, 0, 0, 0.1),
+  0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+// Spacing (4px base)
+$ygf-sp-1: 4px;
+$ygf-sp-2: 8px;
+$ygf-sp-3: 12px;
+$ygf-sp-4: 16px;
+$ygf-sp-5: 20px;
+$ygf-sp-6: 24px;
+$ygf-sp-8: 32px;
+
+// Font sizes
+$ygf-fs-xs: 11px;
+$ygf-fs-sm: 12px;
+$ygf-fs-base: 13px;
+$ygf-fs-md: 14px;
+$ygf-fs-lg: 15px;
+$ygf-fs-xl: 16px;
+$ygf-fs-2xl: 20px;
+
+// Typography
+$ygf-font:
+  -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+  'Helvetica Neue', sans-serif;
+$ygf-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+// Transitions
+$ygf-transition-fast: 0.1s ease;
+$ygf-transition: 0.15s ease;
+$ygf-transition-slow: 0.2s ease;

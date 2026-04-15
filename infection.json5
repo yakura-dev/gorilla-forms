@@ -1,0 +1,40 @@
+{
+    "source": {
+        "directories": ["includes"],
+        "excludes": [
+            "includes/database.php",
+            "includes/admin.php",
+            "includes/assets.php",
+            "includes/templates.php"
+        ]
+    },
+    "timeout": 10,
+    "logs": {
+        "text": "build/infection.log",
+        "summary": "build/infection-summary.log",
+        "json": "build/infection.json"
+    },
+    "tmpDir": "build/tmp",
+    "phpUnit": {
+        "configDir": ".",
+        "customPath": "vendor/bin/phpunit"
+    },
+    "testFrameworkOptions": "--testsuite=unit",
+    "initialTestsPhpOptions": "-d pcov.directory=includes",
+    "mutators": {
+        "@default": true,
+        "GreaterThan": true,
+        "GreaterThanOrEqualTo": true,
+        "LessThan": true,
+        "LessThanOrEqualTo": true,
+        "Identical": true,
+        "NotIdentical": true,
+        "IfNegation": true,
+        "LogicalAnd": true,
+        "LogicalOr": true,
+        "TrueValue": true,
+        "FalseValue": true
+    },
+    "minMsi": 60,
+    "minCoveredMsi": 70
+}

@@ -1,0 +1,29 @@
+@use 'variables' as *;
+
+@mixin form-control {
+  width: 100%;
+  padding: $ygf-sp-2 $ygf-sp-3;
+  border: 1px solid $ygf-border;
+  border-radius: $ygf-radius-sm;
+  font-size: $ygf-fs-base;
+  color: $ygf-text;
+  background: $ygf-bg;
+  transition:
+    border-color $ygf-transition,
+    box-shadow $ygf-transition;
+  &::placeholder {
+    color: $ygf-text-muted;
+  }
+  &:focus {
+    outline: none;
+    border-color: $ygf-primary;
+    box-shadow: 0 0 0 3px $ygf-primary-ring;
+  }
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px $ygf-primary-ring;
+  }
+}
