@@ -175,6 +175,8 @@ For substantial changes, please open an issue first to discuss the approach.
 
 GPL-2.0-or-later — see [LICENSE](LICENSE).
 
+Third-party libraries and their respective licenses are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 ---
 
 ## Links
