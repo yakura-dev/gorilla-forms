@@ -2,6 +2,7 @@
 
 > The source repository for **Yakura Gorilla Forms** — a modern WordPress form builder plugin built on Svelte 5.
 
+[![PR Gate](https://github.com/yakura-dev/gorilla-forms/actions/workflows/pr-gate.yml/badge.svg)](https://github.com/yakura-dev/gorilla-forms/actions/workflows/pr-gate.yml)
 [![License: GPL v2+](https://img.shields.io/badge/License-GPLv2+-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
 [![PHP](https://img.shields.io/badge/PHP-7.4+-777bb4.svg)](https://www.php.net/)
 [![WordPress](https://img.shields.io/badge/WordPress-6.0+-21759b.svg)](https://wordpress.org/)

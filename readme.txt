@@ -138,6 +138,32 @@ Used only when an administrator creates a webhook feed on a form and enters a de
 3. Go to **Yakura Gorilla Forms** in the admin sidebar to create your first form
 4. Use the `[yakura-gorilla-forms id="123"]` shortcode or the Yakura Gorilla Forms block to embed forms on any page or post
 
+== Source Code ==
+
+The complete, non-minified source code for this plugin — including the Svelte 5 and TypeScript source for the admin interface and the public form renderer — is publicly available on GitHub:
+
+**Repository:** https://github.com/yakura-dev/gorilla-forms
+
+= Building from Source =
+
+The compiled JavaScript and CSS files distributed in `assets/js/` and `assets/css/` are generated from the source files in `src/` using Vite. To build them yourself:
+
+**Prerequisites**
+
+* Node.js 18 or later
+* npm 9 or later
+* PHP 7.4 or later (8.3 recommended)
+* Composer 2.x
+
+**Steps**
+
+1. Clone the repository: `git clone https://github.com/yakura-dev/gorilla-forms.git`
+2. Install frontend dependencies: `npm install`
+3. Install PHP dependencies: `composer install`
+4. Build the production assets: `npm run build`
+
+The build produces two bundles — one for the WordPress admin (`yakura-gorilla-forms.js`/`.css`) and one for the public-facing forms (`yakura-gorilla-forms-frontend.js`/`.css`). Full development, testing, and contribution instructions are available in the repository's `README.md`.
+
 == Frequently Asked Questions ==
 
 = Is Yakura Gorilla Forms free? =
